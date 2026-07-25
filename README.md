@@ -73,12 +73,12 @@ docker run -d \
   -e MEDIA_ARCHIVER_GOOGLE_DRIVE_KEY_JSON_BASE64= \
   -p 8888:8888 \
   -v /mnt/servdata/lanops/jukebox/db:/db \
-  th0rn0/lanops-discord-bot:latest
+  lanopsdev/lanops-discord-bot:latest
 ```
 
 ```
   discord-bot:
-    image: th0rn0/lanops-discord-bot:latest
+    image: lanopsdev/lanops-discord-bot:latest
     container_name: discord-bot
     restart: unless-stopped
     environment:

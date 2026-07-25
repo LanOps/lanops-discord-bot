@@ -119,7 +119,7 @@ steps:
   - name: build
     image: plugins/docker
     settings:
-      repo: th0rn0/lanops-discord-bot
+      repo: lanopsdev/lanops-discord-bot
       dockerfile: resources/docker/Dockerfile
       dry_run: true
     when:
@@ -133,7 +133,7 @@ steps:
   - name: build-push
     image: plugins/docker
     settings:
-      repo: th0rn0/lanops-discord-bot
+      repo: lanopsdev/lanops-discord-bot
       dockerfile: resources/docker/Dockerfile
       username:
         from_secret: dockerhub_username
@@ -150,7 +150,7 @@ steps:
   - name: build-push-release
     image: plugins/docker
     settings:
-      repo: th0rn0/lanops-discord-bot
+      repo: lanopsdev/lanops-discord-bot
       dockerfile: resources/docker/Dockerfile
       username:
         from_secret: dockerhub_username
