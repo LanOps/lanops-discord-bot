@@ -3,6 +3,7 @@ package handlers
 import (
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 )
@@ -13,6 +14,18 @@ type HandleNewParticipantInput struct {
 	ChannelID string `json:"channel_id"`
 	RoleID    string `json:"role_id"`
 	NoMessage bool   `json:"no_message"`
+	// TicketName is the ticket type(s) bought, e.g. "Weekend" or "2x Weekend, Day Pass".
+	// Older manager versions do not send it.
+	TicketName string `json:"ticket_name"`
+}
+
+// newAttendeeMessage is the channel post for a new ticket holder.
+func newAttendeeMessage(username string, ticketName string) string {
+	ticketName = strings.TrimSpace(ticketName)
+	if ticketName == "" {
+		return fmt.Sprintf("New Attendee: %s", username)
+	}
+	return fmt.Sprintf("New Attendee: %s - %s", username, ticketName)
 }
 
 type HandleGiftedParticipantInput struct {
@@ -39,8 +52,7 @@ func (s Client) NewParticipant(c *gin.Context) {
 	if !handleNewParticipantInput.NoMessage {
 		s.msgQueue.Create(
 			handleNewParticipantInput.ChannelID,
-			fmt.Sprintf(
-				"New Attendee: %s", handleNewParticipantInput.Username))
+			newAttendeeMessage(handleNewParticipantInput.Username, handleNewParticipantInput.TicketName))
 	}
 	if handleNewParticipantInput.DiscordID != "" {
 		if err := s.discordSession.GuildMemberRoleAdd(s.cfg.Discord.GuildId, handleNewParticipantInput.DiscordID, handleNewParticipantInput.RoleID); err != nil {
