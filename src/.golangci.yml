@@ -1,15 +1,19 @@
+version: "2"
+
 linters:
-  disable-all: true
+  default: none
   enable:
     - govet
     - ineffassign
     - unused
     - misspell
-    - gofmt
 
-linters-settings:
-  gofmt:
-    simplify: true
+formatters:
+  enable:
+    - gofmt
+  settings:
+    gofmt:
+      simplify: true
 
 issues:
   max-issues-per-linter: 0

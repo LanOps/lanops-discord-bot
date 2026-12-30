@@ -4,10 +4,10 @@ import (
 	"lanops/discord-bot/internal/channels"
 	"lanops/discord-bot/internal/config"
 
+	"math/rand/v2"
 	"strings"
 
 	"github.com/bwmarrin/discordgo"
-	"golang.org/x/exp/rand"
 )
 
 func OnMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg config.Config, msgCh chan<- channels.MsgCh) {
@@ -42,7 +42,7 @@ func OnMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg config.Conf
 			"Scranny Devito",
 			"Jayby",
 		}
-		randomIndex := rand.Intn(len(userNames))
+		randomIndex := rand.IntN(len(userNames))
 		randomString := userNames[randomIndex]
 		err := s.GuildMemberNickname(cfg.Discord.GuildId, cfg.Discord.MemeNameChangerUserId, randomString)
 		if err != nil {

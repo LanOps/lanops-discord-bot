@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"os"
 	"strconv"
@@ -57,7 +57,7 @@ func (a API) GetEventTimetables(eventSlug string) ([]Timetable, error) {
 		logger.Error().Msg(errorMessage)
 		return timetables, errors.New(errorMessage)
 	}
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		logger.Error().Err(err).Msg("Cannot Read Response Body")
 		return timetables, err
@@ -84,7 +84,7 @@ func (a API) GetUpcomingEvents() ([]Event, error) {
 		logger.Error().Msg(errorMessage)
 		return upcomingEvents, errors.New(errorMessage)
 	}
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		logger.Error().Err(err).Msg("Cannot Read Response Body")
 		return upcomingEvents, err
@@ -111,7 +111,7 @@ func getNextEvent(url string) (Event, error) {
 		logger.Error().Msg(errorMessage)
 		return nextEvent, errors.New(errorMessage)
 	}
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		logger.Error().Err(err).Msg("Cannot Read Response Body")
 		return nextEvent, err

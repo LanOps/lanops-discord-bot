@@ -13,7 +13,7 @@ steps:
 # ── Lint ──────────────────────────────────────────────────────────────────────
 
   - name: discord-lint-start
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -23,13 +23,13 @@ steps:
         curl -s -X POST "$DISCORD_WEBHOOK_URL" -H "Content-Type: application/json" -d "{\"embeds\":[{\"title\":\"$DRONE_REPO - $DRONE_SOURCE_BRANCH - Lint Started!\",\"url\":\"$DRONE_BUILD_LINK\"}]}"
 
   - name: lint
-    image: golang:1.24
+    image: golang:1.27
     commands:
-      - go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8
+      - go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
       - cd /drone/src/src && go mod download && golangci-lint run --timeout=10m ./...
 
   - name: discord-lint-success
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -42,7 +42,7 @@ steps:
         - success
 
   - name: discord-lint-failure
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -57,7 +57,7 @@ steps:
 # ── Tests ─────────────────────────────────────────────────────────────────────
 
   - name: discord-test-start
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -67,12 +67,12 @@ steps:
         curl -s -X POST "$DISCORD_WEBHOOK_URL" -H "Content-Type: application/json" -d "{\"embeds\":[{\"title\":\"$DRONE_REPO - $DRONE_SOURCE_BRANCH - Test Started!\",\"url\":\"$DRONE_BUILD_LINK\"}]}"
 
   - name: test
-    image: golang:1.24
+    image: golang:1.27
     commands:
       - cd /drone/src/src && go test -race ./...
 
   - name: discord-test-success
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -85,7 +85,7 @@ steps:
         - success
 
   - name: discord-test-failure
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -101,7 +101,7 @@ steps:
 # Only runs on push to main or v* tags.
 
   - name: discord-build-start
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -164,7 +164,7 @@ steps:
         - tag
 
   - name: discord-build-success
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
@@ -182,7 +182,7 @@ steps:
         - success
 
   - name: discord-build-failure
-    image: curlimages/curl:8.7.1
+    image: curlimages/curl:8.24.0
     failure: ignore
     environment:
       DISCORD_WEBHOOK_URL:
